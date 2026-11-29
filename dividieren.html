@@ -2,7 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <title>Brüche dividieren üben</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,6 +141,14 @@ footer{font-size:.85rem;color:var(--pencil);text-align:center}
 .nbox:focus{outline:none;border-style:solid;border-color:var(--orange);background:var(--yellow-soft)}
 input[readonly]{border-color:transparent !important;background:transparent !important}
 .pair{display:flex;align-items:center;gap:10px}
+.pair{flex-wrap:wrap}
+.erw{display:inline-flex;align-items:center;gap:10px}
+.answ{display:inline-flex;align-items:center;gap:10px}
+.anstog{display:inline-flex;flex-direction:column;gap:6px}
+.anstog button{font:inherit;font-size:1rem;min-height:44px;padding:2px 12px;border:2px solid var(--graphite);background:var(--sheet);color:var(--graphite);cursor:pointer;border-radius:var(--wob1);white-space:nowrap}
+.anstog button[aria-pressed="true"]{background:var(--yellow);box-shadow:2px 3px 0 var(--graphite)}
+.answ.int .frac .bar,.answ.int .frac input:nth-of-type(2){display:none}
+.step.done .anstog{display:none}
 .gap{width:22px}
 .legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:1rem;color:var(--pencil);margin-top:4px}
 .sw{display:inline-block;width:18px;height:14px;border:2px solid var(--graphite);vertical-align:middle;margin-right:4px}
@@ -169,13 +179,48 @@ input[readonly]{border-color:transparent !important;background:transparent !impo
 .whole{font-family:var(--display);font-size:2.1rem}
 footer p{margin:4px auto;max-width:60em;line-height:1.4}
 footer a{color:var(--graphite)}
-.backlink{align-self:flex-start;font-size:1rem;color:var(--graphite);text-decoration:none;border-bottom:2px dashed var(--pencil)}
-.backlink:hover{border-bottom-color:var(--orange)}
+</style>
+<style id="ipad-css">
+/* ---- iPad / Touch ---- */
+html{-webkit-text-size-adjust:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+button,summary,.seg,.stations,.kbtns,.choice,svg,.chip,h1,h2,.tag{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* Tippflächen mindestens 44px */
+.seg button{min-height:44px;padding:4px 14px}
+.appswitch .seg button{min-height:48px}
+.stations button{width:46px;height:46px}
+.stations{gap:8px}
+.kbtns button{min-height:52px;min-width:60px}
+.choice button{min-height:50px}
+.btn{min-height:50px}
+summary{min-height:44px;display:list-item;padding:8px 0}
+.frac input,.nbox{min-height:52px;min-width:56px;caret-color:var(--orange)}
+.step .frac input{min-height:46px;min-width:50px}
+/* Antippen sichtbar machen (kein Hover auf dem iPad) */
+.seg button:active,.stations button:active,.kbtns button:active,.choice button:active{transform:translate(1px,2px)}
+/* aktives Feld wie mit Textmarker */
+input.kp-active:not([readonly]){outline:none;border-style:solid !important;border-color:var(--orange) !important;background:var(--yellow-soft) !important}
+/* eigener Ziffernblock */
+#kp{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--sheet,#fffdf7);border-top:2.5px solid var(--graphite,#3b3a37);box-shadow:0 -3px 0 rgba(59,58,55,.15);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+#kp[hidden]{display:none}
+#kp .kp-keys{display:grid;grid-template-columns:repeat(13,minmax(44px,58px));gap:6px;max-width:860px;width:100%;justify-content:center}
+#kp button{font-family:var(--display,'Patrick Hand',cursive);font-size:1.7rem;line-height:1;min-height:54px;border:2.5px solid var(--graphite,#3b3a37);background:var(--sheet,#fffdf7);color:var(--graphite,#3b3a37);border-radius:var(--wob1,10px);box-shadow:2px 3px 0 var(--graphite,#3b3a37);cursor:pointer;padding:0}
+#kp button:active{transform:translate(2px,3px);box-shadow:none;background:var(--yellow-soft,#fff3b0)}
+#kp .kp-wide{grid-column:span 2;font-size:1.3rem}
+#kp .kp-go{background:var(--yellow-soft,#fff3b0)}
+#kp-next{white-space:normal;line-height:1.05}
+body.kp-on{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+@media (max-width:760px){
+  #kp .kp-keys{grid-template-columns:repeat(7,1fr)}
+  #kp .kp-wide{grid-column:span 2}
+  body.kp-on{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+/* iPad quer: oben etwas kompakter, damit Aufgabe und Bild mehr Platz haben */
+@media (orientation:landscape) and (max-height:900px){ main{gap:12px;padding-top:12px} h1{font-size:2.2rem} .sub{margin-top:4px} }
 </style>
 </head>
 <body>
 <main>
-  <a class="backlink" href="index.html">← Alle Übungen</a>
   <header>
     <div>
       <h1>Brüche dividieren üben</h1>
@@ -226,7 +271,7 @@ footer a{color:var(--graphite)}
 
   <section class="settings" id="settings" aria-label="Einstellungen" hidden>
     <div class="group"><span id="lbl-kind">Aufgabe</span>
-      <div class="seg" role="group" aria-labelledby="lbl-kind" id="seg-kind"><button type="button" data-v="dz1" aria-pressed="false">Durch Zahl: verteilen</button><button type="button" data-v="dz2" aria-pressed="false">Durch Zahl: feiner</button><button type="button" data-v="dbg" aria-pressed="false">Gleiche Nenner</button><button type="button" data-v="dbv" aria-pressed="false">Erst gleichnamig</button><button type="button" data-v="dk" aria-pressed="true">Kehrwert</button><button type="button" data-v="mix" aria-pressed="false">Gemischt</button><button type="button" data-v="fehler" aria-pressed="false">Fehler finden</button></div>
+      <div class="seg" role="group" aria-labelledby="lbl-kind" id="seg-kind"><button type="button" data-v="dz1" aria-pressed="false">Durch Zahl: verteilen</button><button type="button" data-v="dz2" aria-pressed="false">Durch Zahl: feiner</button><button type="button" data-v="dbg" aria-pressed="false">Gleiche Nenner</button><button type="button" data-v="dbv" aria-pressed="false">Erst gleichnamig</button><button type="button" data-v="dw" aria-pressed="false">Warum Kehrwert?</button><button type="button" data-v="dk" aria-pressed="true">Kehrwert</button><button type="button" data-v="mix" aria-pressed="false">Gemischt</button><button type="button" data-v="fehler" aria-pressed="false">Fehler finden</button></div>
     </div>
     <div class="group"><span id="lbl-help">Bild-Hilfe</span>
       <div class="seg" role="group" aria-labelledby="lbl-help" id="seg-help">
@@ -297,10 +342,19 @@ footer a{color:var(--graphite)}
   const rnd = (lo,hi) => lo + Math.floor(Math.random()*(hi-lo+1));
   const eqv = (p,q,r,s) => p*s === q*r;
   const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+  // Erklärung „Wie oft passt es?“ mit Gruppen und Rest (passend zum Bild)
+  const G = n => n === 1 ? '1 Gruppe' : n + ' Gruppen';
+  const passt = (x, y) => {
+    const q = Math.floor(x / y), r = x % y, grp = `Eine Gruppe ${V(y,'ist','sind')} ${F(y)}${st.help !== 'aus' ? ' (im Bild nummeriert)' : ''}.`;
+    if (r === 0) return `${grp} Zähle, wie viele Gruppen in ${F(x)} passen.`;
+    if (q === 0) return `${grp} In ${F(x)} passt keine ganze Gruppe. ${F(x)} ${V(x,'ist','sind')} ${x}/${y} einer Gruppe.`;
+    return `${grp} In ${F(x)} ${V(q,'passt','passen')} ${G(q)}, dann ${V(r,'bleibt','bleiben')} ${F(r)} übrig. ${F(r)} ${V(r,'ist','sind')} ${r}/${y} einer Gruppe. ${G(q)} ${q === 1 ? 'ist' : 'sind'} ${q*y}/${y}, dazu kommen ${r}/${y}.`;
+  };
   const fmt = (p,q) => q === 1 ? `${p}` : `${p}/${q}`;
   const F = n => n === 1 ? '1 Feld' : n + ' Felder';
+  const V = (n, sg, pl) => n === 1 ? sg : pl; // Verb passend zu 1 Feld / n Felder
 
-  const STAGES = [{"t": "Bruch durch Zahl: verteilen", "i": "6/7 : 3 heißt: 6/7 wird auf 3 gleiche Teile verteilt. Teile den Zähler, der Nenner bleibt.", "kind": "dz1", "help": "sofort", "kurz": false, "lvl": 1, "goal": 3}, {"t": "Bruch durch Zahl: feiner einteilen", "i": "Lässt sich der Zähler nicht teilen, teilst du jedes Feld in kleinere Felder: Nenner mal die Zahl.", "kind": "dz2", "help": "sofort", "kurz": false, "lvl": 1, "goal": 3}, {"t": "Bruch durch Zahl mit Kürzen", "i": "Beide Wege gemischt. Kürze das Ergebnis am Ende so weit wie möglich.", "kind": "dzmix", "help": "sofort", "kurz": true, "lvl": 1, "goal": 3}, {"t": "Bruch durch Bruch: Wie oft passt es?", "i": "6/8 : 2/8 fragt: Wie oft passen 2/8 in 6/8? Bei gleichen Nennern rechnest du Zähler durch Zähler.", "kind": "dbg", "help": "sofort", "kurz": false, "lvl": 1, "goal": 3}, {"t": "Bruch durch Bruch: erst gleichnamig", "i": "Bei verschiedenen Nennern machst du zuerst gleichnamig. Dann fragst du wieder: Wie oft passt es?", "kind": "dbv", "help": "sofort", "kurz": false, "lvl": 1, "goal": 3}, {"t": "Mit dem Kehrwert", "i": "Die Abkürzung: Durch einen Bruch teilen heißt mit seinem Kehrwert malnehmen. Beim Kehrwert tauschen Zähler und Nenner.", "kind": "dk", "help": "sofort", "kurz": false, "lvl": 1, "goal": 3}, {"t": "Fehler finden", "i": "Mia hat gerechnet. Stimmt ihr Ergebnis? Vergleiche im Bild.", "kind": "fehler", "help": "sofort", "kurz": false, "lvl": 1, "goal": 2}, {"t": "Profi-Station", "i": "Alles gemischt, ohne Bild und mit Kürzen. Der Tipp hilft, wenn du nicht weiterkommst.", "kind": "mix", "help": "aus", "kurz": true, "lvl": 2, "goal": 4}];
+  const STAGES = [{"t": "Bruch durch Zahl: verteilen", "i": "6/7 : 3 heißt: 6/7 wird auf 3 gleiche Teile verteilt. Teile den Zähler, der Nenner bleibt.", "kind": "dz1", "help": "sofort", "kurz": false, "lvl": 1, "goal": 3}, {"t": "Bruch durch Zahl: feiner einteilen", "i": "Lässt sich der Zähler nicht teilen, teilst du jedes Feld in kleinere Felder: Nenner mal die Zahl.", "kind": "dz2", "help": "sofort", "kurz": false, "lvl": 1, "goal": 3}, {"t": "Bruch durch Zahl mit Kürzen", "i": "Beide Wege gemischt. Kürze das Ergebnis am Ende so weit wie möglich.", "kind": "dzmix", "help": "sofort", "kurz": true, "lvl": 1, "goal": 3}, {"t": "Bruch durch Bruch: Wie oft passt es?", "i": "6/8 : 2/8 fragt: Wie oft passen 2/8 in 6/8? Bei gleichen Nennern rechnest du Zähler durch Zähler.", "kind": "dbg", "help": "sofort", "kurz": false, "lvl": 1, "goal": 3}, {"t": "Bruch durch Bruch: erst gleichnamig", "i": "Bei verschiedenen Nennern machst du zuerst gleichnamig. Dann fragst du wieder: Wie oft passt es?", "kind": "dbv", "help": "sofort", "kurz": true, "lvl": 1, "goal": 3}, {"t": "Warum der Kehrwert?", "i": "Wie oft passt 2/3 in 1 Ganzes? 3/2-mal. Das ist der Kehrwert von 2/3. Du rechnest jede Aufgabe auf zwei Wegen: gleichnamig und mit dem Kehrwert. Beide geben dasselbe Ergebnis.", "kind": "dw", "help": "sofort", "kurz": true, "lvl": 1, "goal": 3}, {"t": "Mit dem Kehrwert", "i": "Die Abkürzung: Durch einen Bruch teilen heißt mit seinem Kehrwert malnehmen. Beim Kehrwert tauschen Zähler und Nenner.", "kind": "dk", "help": "sofort", "kurz": true, "lvl": 1, "goal": 3}, {"t": "Fehler finden", "i": "Mia hat gerechnet. Stimmt ihr Ergebnis? Vergleiche im Bild.", "kind": "fehler", "help": "sofort", "kurz": false, "lvl": 1, "goal": 2}, {"t": "Profi-Station", "i": "Alles gemischt, ohne Bild und mit Kürzen. Der Tipp hilft, wenn du nicht weiterkommst.", "kind": "mix", "help": "aus", "kurz": true, "lvl": 2, "goal": 4}];
   const KEY = 'bruch-weg-' + OP;
   const path = {stage:0, unlocked:0, prog:STAGES.map(()=>0)};
   try { const sv = JSON.parse(localStorage.getItem(KEY)||'null'); if (sv && Array.isArray(sv.prog) && sv.prog.length === STAGES.length) Object.assign(path, sv); } catch(e){}
@@ -344,9 +398,10 @@ footer a{color:var(--graphite)}
         if (st.kurz && gcd(a,c) === 1 && a % c !== 0 && t < 2000) continue;
         return {kind, a, b, c, d:b};
       }
-      if (kind === 'dbv' || kind === 'dk'){
+      if (kind === 'dbv' || kind === 'dk' || kind === 'dw'){
         const [a,b] = proper(L === 1 ? 6 : 9), [c,d] = proper(L === 1 ? 6 : 9);
         if (b === d) continue;
+        if (kind === 'dw' && (lcm(b,d) > 24 || (c === 1 && t < 1500))) continue;
         if (kind === 'dbv' && lcm(b,d) > (L === 1 ? 24 : 40)) continue;
         if (st.kurz && gcd(a*d,b*c) === 1 && t < 2000) continue;
         return {kind, a, b, c, d};
@@ -386,6 +441,8 @@ footer a{color:var(--graphite)}
   const frv = (p,q) => q === 1 ? `<span class="whole">${p}</span>` : fr(p,q);
   const box = (id,lab) => `<input class="nbox" id="${id}" inputmode="numeric" autocomplete="off" aria-label="${lab}">`;
   const frIn = (idn,idd,fixedD) => `<span class="frac"><input id="${idn}" inputmode="numeric" autocomplete="off" aria-label="Zähler"><span class="bar"></span>${fixedD!=null ? `<span>${fixedD}</span>` : `<input id="${idd}" inputmode="numeric" autocomplete="off" aria-label="Nenner">`}</span>`;
+  // Ergebnisfeld: Bruch oder ganze Zahl (Umschalter blendet den Nenner aus)
+  const ansIn = (idn,idd) => `<span class="answ" data-d="${idd}">${frIn(idn,idd)}<span class="anstog" role="group" aria-label="Art der Antwort"><button type="button" data-m="frac" aria-pressed="true">Bruch</button><button type="button" data-m="int" aria-pressed="false">ganze Zahl</button></span></span>`;
   const eq = (k, below) => `<span class="eq${below?' below':''}" aria-label="Gleichheitszeichen"><span class="k ${k?'':'empty'}">${k||'?'}</span><span class="sign">=</span></span>`;
   const opS = s => `<span class="op">${s}</span>`;
   const num = id => { const el = $(id); if (!el) return NaN; const v = el.value.trim(); return v === '' ? NaN : Number(v); };
@@ -415,7 +472,7 @@ footer a{color:var(--graphite)}
     if (k === 'mz2'){
       S.push({label:'Ergebnis', html:`${exprHTML(t)}${opS('=')}${frIn('p1','q1')}`, ids:['p1','q1'], check:() => {
         const p = num('p1'), q = den('q1'); if (isNaN(p)) return [null,'Trage Zähler und Nenner ein.'];
-        if (eqv(p,q,t.a*t.n,t.b)){ result(p,q); return [true, `Richtig! Zähler mal ${t.n}, der Nenner bleibt: ${fmt(t.a*t.n,t.b)}.`]; }
+        if (eqv(p,q,t.a*t.n,t.b)){ result(p,q); return [true, `Richtig! Zähler mal ${t.n}, der Nenner bleibt: ${fmt(p,q)}.`]; }
         if (eqv(p,q,t.a,t.b)) return [false, `Dein Ergebnis ist genauso groß wie ${t.a}/${t.b}. Du hast erweitert. Beim Malnehmen mit ${t.n} muss es ${t.n}-mal so viel werden: Nur der Zähler wird malgenommen.`];
         if (eqv(p,q,t.a,t.b*t.n)) return [false, `Du hast den Nenner malgenommen. Dann werden die Felder kleiner und es wird weniger. Beim Malnehmen wird der Zähler mal ${t.n} genommen.`];
         return [false, `Stell es dir als Plusaufgabe vor: ${t.n}-mal ${t.a}/${t.b}. Zähler mal ${t.n}, der Nenner bleibt.`];
@@ -424,7 +481,7 @@ footer a{color:var(--graphite)}
     if (k === 'mbb'){
       S.push({label:'Ergebnis', html:`${exprHTML(t)}${opS('=')}${frIn('p1','q1')}`, ids:['p1','q1'], check:() => {
         const p = num('p1'), q = den('q1'); if (isNaN(p)) return [null,'Trage Zähler und Nenner ein.'];
-        if (eqv(p,q,t.a*t.c,t.b*t.d)){ result(p,q); return [true, `Richtig! ${t.a}/${t.b} von ${t.c}/${t.d} sind ${t.a*t.c} von ${t.b*t.d} Feldern: Zähler mal Zähler, Nenner mal Nenner.`]; }
+        if (eqv(p,q,t.a*t.c,t.b*t.d)){ result(p,q); return [true, (p === t.a*t.c && q === t.b*t.d ? `Richtig! ${t.a}/${t.b} von ${t.c}/${t.d} = ${fmt(p,q)}. Im Bild sind es ${t.a*t.c} von ${t.b*t.d} Feldern: Zähler mal Zähler, Nenner mal Nenner.` : `Richtig! ${t.a}/${t.b} von ${t.c}/${t.d} = ${fmt(p,q)}. Im Bild sind es ${t.a*t.c} von ${t.b*t.d} Feldern, also ${t.a*t.c}/${t.b*t.d}. Gekürzt ist das ${fmt(p,q)}.`)]; }
         if (eqv(p,q,t.a*t.c,t.b) || eqv(p,q,t.a*t.c,t.d)) return [false, `Den Zähler hast du richtig malgenommen. Auch die Nenner werden malgenommen: ${t.b} · ${t.d}. Am Beet: So viele Felder hat das Ganze.`];
         if (eqv(p,q,t.a*t.d,t.b*t.c)) return [false, `Das wäre geteilt (mit dem Kehrwert). Beim Malnehmen gilt: Zähler mal Zähler, Nenner mal Nenner.`];
         if (eqv(p,q,t.a+t.c,t.b+t.d)) return [false, `Du hast addiert. ${t.a}/${t.b} · ${t.c}/${t.d} heißt: ${t.a}/${t.b} von ${t.c}/${t.d}. Das Ergebnis wird kleiner als beide Brüche.`];
@@ -435,20 +492,20 @@ footer a{color:var(--graphite)}
       S.push({label:'Ergebnis', html:`${exprHTML(t)}${opS('=')}${frIn('p1','q1')}`, ids:['p1','q1'], check:() => {
         const p = num('p1'), q = den('q1'); if (isNaN(p)) return [null,'Trage Zähler und Nenner ein.'];
         if (eqv(p,q,t.a,t.b*t.n)){ result(p,q); return [true, k === 'dz1'
-          ? `Richtig! ${F(t.a)} verteilt auf ${t.n} sind ${F(t.a/t.n)}: ${fmt(t.a/t.n,t.b)}. Genauso gut: Nenner mal ${t.n} gibt ${fmt(t.a,t.b*t.n)}.`
-          : `Richtig! Jedes Feld wird in ${t.n} Teile geteilt, du nimmst einen Teil davon: ${fmt(t.a,t.b*t.n)}. Der Nenner wird mal ${t.n} genommen.`]; }
+          ? `Richtig! ${t.a}/${t.b} : ${t.n} = ${fmt(p,q)}. ${F(t.a)} verteilt auf ${t.n} sind ${F(t.a/t.n)}: ${fmt(t.a/t.n,t.b)}. Genauso gut: Nenner mal ${t.n} gibt ${fmt(t.a,t.b*t.n)}.`
+          : `Richtig! ${t.a}/${t.b} : ${t.n} = ${fmt(p,q)}. Jedes Feld wird in ${t.n} Teile geteilt, du nimmst einen Teil davon. Der Nenner wird mal ${t.n} genommen.`]; }
         if (eqv(p,q,t.a*t.n,t.b)) return [false, `Du hast malgenommen. Beim Teilen durch ${t.n} wird es weniger: Verteile den Teil auf ${t.n} gleiche Teile.`];
         if (eqv(p,q,t.a,t.b)) return [false, `Das ist so groß wie vorher. Beim Teilen durch ${t.n} bekommt jeder nur einen von ${t.n} gleichen Teilen.`];
         return [false, k === 'dz1' ? `Teile den Zähler: ${t.a} : ${t.n}. Der Nenner bleibt.` : `${t.a} kann man nicht durch ${t.n} teilen. Teile darum jedes Feld in ${t.n} kleinere Felder: Nenner mal ${t.n}.`];
       }});
     }
     if (k === 'dbg'){
-      S.push({label:'Wie oft passt es?', html:`${exprHTML(t)}${opS('=')}${frIn('p1','q1')}`, ids:['p1','q1'], check:() => {
-        const p = num('p1'), q = den('q1'); if (isNaN(p)) return [null,'Trage das Ergebnis ein. Bei einer ganzen Zahl lass den Nenner leer.'];
-        if (eqv(p,q,t.a,t.c)){ result(p,q); return [true, `Richtig! ${F(t.c)} ${t.c === 1 ? 'passt' : 'passen'} ${t.a % t.c === 0 ? t.a/t.c+'-mal' : fmt(t.a,t.c)+'-mal'} in ${F(t.a)}. Bei gleichen Nennern rechnest du Zähler : Zähler: ${t.a} : ${t.c}.`]; }
-        if (eqv(p,q,t.a,t.c*t.b)) return [false, `Der Nenner fällt weg: Du fragst nur, wie oft ${F(t.c)} in ${F(t.a)} passen. Das ist ${t.a} : ${t.c}.`];
+      S.push({label:'Wie oft passt es?', html:`${exprHTML(t)}${opS('=')}${ansIn('p1','q1')}`, ids:['p1','q1'], check:() => {
+        const p = num('p1'), q = den('q1'); if (isNaN(p)) return [null,'Trage das Ergebnis ein. Ist es eine ganze Zahl, tippe auf „ganze Zahl“.'];
+        if (eqv(p,q,t.a,t.c)){ result(p,q); return [true, `Richtig! ${F(t.c)} ${V(t.c,'passt','passen')} ${fmt(p,q)}-mal in ${F(t.a)}. Bei gleichen Nennern rechnest du Zähler : Zähler: ${t.a} : ${t.c}.`]; }
+        if (eqv(p,q,t.a,t.c*t.b)) return [false, `Der Nenner fällt weg: Du fragst nur, wie oft ${F(t.c)} in ${F(t.a)} ${V(t.c,'passt','passen')}. Das ist ${t.a} : ${t.c}.`];
         if (eqv(p,q,t.a*t.c,t.b*t.b)) return [false, `Das wäre malgenommen. Frage dich: Wie oft passt ${t.c}/${t.b} in ${t.a}/${t.b}?`];
-        return [false, `Wie oft passen ${F(t.c)} in ${F(t.a)}? Rechne ${t.a} : ${t.c}.`];
+        return [false, passt(t.a, t.c)];
       }});
     }
     if (k === 'dbv'){
@@ -458,29 +515,49 @@ footer a{color:var(--graphite)}
         if (N > 120) return [false, 'Das geht, aber die Zahlen werden sehr groß. Suche einen kleineren gemeinsamen Nenner.'];
         t.N = N; return [true, `${N} passt. Erweitere jetzt beide Brüche.`];
       }});
-      S.push({label:'Erweitern', html:() => `${fr(t.a,t.b)}${eq(t.N/t.b)}${frIn('x1',null,t.N)}${opS(':')}${fr(t.c,t.d)}${eq(t.N/t.d)}${frIn('x2',null,t.N)}`, ids:['x1','x2'], check:() => {
+      S.push({label:'Erweitern', html:() => `<span class="erw">${fr(t.a,t.b)}${eq(t.N/t.b)}${frIn('x1',null,t.N)}</span><span class="lbl">und</span><span class="erw">${fr(t.c,t.d)}${eq(t.N/t.d)}${frIn('x2',null,t.N)}</span>`, ids:['x1','x2'], check:() => {
         const x = num('x1'), y = num('x2'); if (isNaN(x) || isNaN(y)) return [null,'Trage beide erweiterten Zähler ein.'];
         if (x !== t.a*t.N/t.b) return [false, `Beim ersten Bruch: ${t.a} · ${t.N/t.b}.`];
         if (y !== t.c*t.N/t.d) return [false, `Beim zweiten Bruch: ${t.c} · ${t.N/t.d}.`];
-        t.x = x; t.y = y; return [true, `Jetzt haben beide Brüche gleich große Felder. Wie oft passen ${F(y)} in ${F(x)}?`];
+        t.x = x; t.y = y; return [true, `Jetzt haben beide Brüche gleich große Felder. Wie oft ${V(y,'passt','passen')} ${F(y)} in ${F(x)}?`];
       }});
-      S.push({label:'Wie oft passt es?', html:() => `${fr(t.x,t.N)}${opS(':')}${fr(t.y,t.N)}${opS('=')}${frIn('p1','q1')}`, ids:['p1','q1'], check:() => {
-        const p = num('p1'), q = den('q1'); if (isNaN(p)) return [null,'Trage das Ergebnis ein. Bei einer ganzen Zahl lass den Nenner leer.'];
-        if (eqv(p,q,t.x,t.y)){ result(p,q); return [true, `Richtig! ${t.x} : ${t.y} = ${fmt(t.x/gcd(t.x,t.y),t.y/gcd(t.x,t.y))}. Der gemeinsame Nenner fällt weg.`]; }
-        if (eqv(p,q,t.x,t.y*t.N)) return [false, `Der Nenner fällt weg: Du fragst nur, wie oft ${F(t.y)} in ${F(t.x)} passen.`];
-        return [false, `Rechne Zähler : Zähler: ${t.x} : ${t.y}. Das Ergebnis darf ein Bruch sein: ${t.x}/${t.y}.`];
+      S.push({label:'Wie oft passt es?', html:() => `${fr(t.x,t.N)}${opS(':')}${fr(t.y,t.N)}${opS('=')}${ansIn('p1','q1')}`, ids:['p1','q1'], check:() => {
+        const p = num('p1'), q = den('q1'); if (isNaN(p)) return [null,'Trage das Ergebnis ein. Ist es eine ganze Zahl, tippe auf „ganze Zahl“.'];
+        if (eqv(p,q,t.x,t.y)){ result(p,q); return [true, `Richtig! ${t.x} : ${t.y} = ${fmt(p,q)}. Der gemeinsame Nenner fällt weg.`]; }
+        if (eqv(p,q,t.x,t.y*t.N)) return [false, `Der Nenner fällt weg: Du fragst nur, wie oft ${F(t.y)} in ${F(t.x)} ${V(t.y,'passt','passen')}.`];
+        return [false, passt(t.x, t.y)];
+      }});
+    }
+    if (k === 'dw'){
+      const N = lcm(t.b,t.d), x = t.a*N/t.b, y = t.c*N/t.d; t.N = N;
+      S.push({label:'In 1 Ganzes', html:`<span class="lbl">1 Ganzes =</span> ${fr(t.d,t.d)}<span class="lbl">. Wie oft passt</span> ${fr(t.c,t.d)} <span class="lbl">hinein?</span>${opS('=')}${ansIn('w1','w2')}`, ids:['w1','w2'], check:() => {
+        const p = num('w1'), q = den('w2'); if (isNaN(p)) return [null,'Trage ein, wie oft es passt.'];
+        if (eqv(p,q,t.d,t.c)) return [true, `Richtig! ${t.c}/${t.d} passt ${fmt(p,q)}-mal in 1 Ganzes. ${fmt(t.d,t.c)} ist der Kehrwert von ${t.c}/${t.d}: Zähler und Nenner sind getauscht. Rechne jetzt die Aufgabe auf zwei Wegen.`];
+        return [false, passt(t.d, t.c)];
+      }});
+      S.push({label:'Weg 1: gleichnamig', html:`${fr(t.a,t.b)}${opS(':')}${fr(t.c,t.d)}${opS('=')}${fr(x,N)}${opS(':')}${fr(y,N)}${opS('=')}${ansIn('g1','g2')}`, ids:['g1','g2'], check:() => {
+        const p = num('g1'), q = den('g2'); if (isNaN(p)) return [null,'Trage das Ergebnis ein.'];
+        if (eqv(p,q,x,y)){ t.r1 = [p,q]; return [true, `Richtig! ${x} : ${y} = ${fmt(p,q)}. Jetzt rechne mit dem Kehrwert.`]; }
+        return [false, passt(x, y)];
+      }});
+      S.push({label:'Weg 2: Kehrwert', html:`${fr(t.a,t.b)}${opS('·')}${fr(t.d,t.c)}${opS('=')}${ansIn('p1','q1')}`, ids:['p1','q1'], check:() => {
+        const p = num('p1'), q = den('q1'); if (isNaN(p)) return [null,'Trage das Ergebnis ein.'];
+        if (eqv(p,q,t.a*t.d,t.b*t.c)){ result(p,q); const [r,s2] = t.r1 || [x,y];
+          return [true, `Richtig! Weg 1: ${fmt(r,s2)}. Weg 2: ${fmt(p,q)}. ${r === p && s2 === q ? 'Das ist dasselbe Ergebnis.' : 'Das ist gleich groß, nur anders gekürzt.'} Warum? In 1 Ganzes passt ${t.c}/${t.d} genau ${fmt(t.d,t.c)}-mal. In ${t.a}/${t.b} passt es darum ${t.a}/${t.b} von ${fmt(t.d,t.c)}-mal: ${t.a}/${t.b} · ${t.d}/${t.c}.`]; }
+        if (eqv(p,q,t.a*t.c,t.b*t.d)) return [false, `Du hast mit ${t.c}/${t.d} malgenommen. Nimm mit dem Kehrwert ${fmt(t.d,t.c)} mal.`];
+        return [false, `Zähler mal Zähler: ${t.a} · ${t.d}. Nenner mal Nenner: ${t.b} · ${t.c}.`];
       }});
     }
     if (k === 'dk'){
-      S.push({label:'Kehrwert', html:`<span class="lbl">Kehrwert von</span> ${fr(t.c,t.d)}${opS(':')} ${frIn('k1','k2')}`, ids:['k1','k2'], check:() => {
+      S.push({label:'Kehrwert', html:`<span class="lbl">Kehrwert von</span> ${fr(t.c,t.d)} <span class="lbl">ist</span> ${frIn('k1','k2')}`, ids:['k1','k2'], check:() => {
         const p = num('k1'), q = den('k2'); if (isNaN(p)) return [null,'Trage den Kehrwert ein.'];
         if (p === t.d && q === t.c) return [true, `Richtig: Zähler und Nenner tauschen. Jetzt nimm mit dem Kehrwert mal.`];
         if (p === t.c && q === t.d) return [false, 'Beim Kehrwert tauschen Zähler und Nenner ihre Plätze.'];
         return [false, `Tausche Zähler und Nenner von ${t.c}/${t.d}.`];
       }});
-      S.push({label:'Malnehmen', html:`${fr(t.a,t.b)}${opS('·')}${fr(t.d,t.c)}${opS('=')}${frIn('p1','q1')}`, ids:['p1','q1'], check:() => {
+      S.push({label:'Malnehmen', html:`${fr(t.a,t.b)}${opS('·')}${fr(t.d,t.c)}${opS('=')}${ansIn('p1','q1')}`, ids:['p1','q1'], check:() => {
         const p = num('p1'), q = den('q1'); if (isNaN(p)) return [null,'Trage Zähler und Nenner ein.'];
-        if (eqv(p,q,t.a*t.d,t.b*t.c)){ result(p,q); return [true, `Richtig! ${t.a}/${t.b} : ${t.c}/${t.d} = ${t.a}/${t.b} · ${t.d}/${t.c} = ${fmt(t.a*t.d,t.b*t.c)}.`]; }
+        if (eqv(p,q,t.a*t.d,t.b*t.c)){ result(p,q); return [true, `Richtig! ${t.a}/${t.b} : ${t.c}/${t.d} = ${t.a}/${t.b} · ${t.d}/${t.c} = ${fmt(p,q)}.`]; }
         if (eqv(p,q,t.a*t.c,t.b*t.d)) return [false, 'Du hast mit dem ursprünglichen Bruch gerechnet. Nimm mit dem Kehrwert mal.'];
         return [false, `Zähler mal Zähler: ${t.a} · ${t.d}. Nenner mal Nenner: ${t.b} · ${t.c}.`];
       }});
@@ -490,11 +567,11 @@ footer a{color:var(--graphite)}
   // Kürzen-Schritt (Zahl unter dem Gleichheitszeichen)
   function kurzStep(p,q){
     const g = gcd(p,q);
-    return {label:'Kürzen', html:`${fr(p,q)}${eq(null,true)}${frIn('r1','r2')}`, ids:['r1','r2'], kurz:g, check:() => {
-      const x = num('r1'), y = den('r2'); if (isNaN(x)) return [null,'Trage den gekürzten Bruch ein. Bei einer ganzen Zahl lass den Nenner leer.'];
+    return {label:'Kürzen', html:`${fr(p,q)}${eq(null,true)}${ansIn('r1','r2')}`, ids:['r1','r2'], kurz:g, check:() => {
+      const x = num('r1'), y = den('r2'); if (isNaN(x)) return [null,'Trage den gekürzten Bruch ein. Ist es eine ganze Zahl, tippe auf „ganze Zahl“.'];
       if (!eqv(x,y,p,q)) return [false, `${fmt(x,y)} ist nicht so groß wie ${p}/${q}. Teile Zähler und Nenner durch dieselbe Zahl.`];
       if (gcd(x,y) > 1) return [false, `Stimmt, aber du kannst noch weiter kürzen: durch ${gcd(x,y)}.`];
-      return [true, `Richtig gekürzt: durch ${g}.${y === 1 ? ' Das ist eine ganze Zahl.' : ''}`];
+      return [true, `Richtig gekürzt: ${p}/${q} = ${fmt(x,y)}.${y === 1 ? ' Das ist eine ganze Zahl.' : ''}`];
     }};
   }
 
@@ -507,11 +584,13 @@ footer a{color:var(--graphite)}
     setFb('info', t.kind === 'fehler' ? (MUL ? 'Max' : 'Mia') + ' hat gerechnet. Wähle die Aussage, die stimmt.' : (STAGES_INFO[t.kind] || 'Rechne Schritt für Schritt.'));
     focusStep();
   }
-  const STAGES_INFO = {"dz1": "Verteile die Felder: Teile den Zähler, der Nenner bleibt.", "dz2": "Teile jedes Feld in kleinere Felder: Nenner mal die Zahl.", "dbg": "Wie oft passt der zweite Bruch in den ersten? Bei einer ganzen Zahl lass den Nenner leer.", "dbv": "Schritt 1: Mache die Brüche gleichnamig.", "dk": "Schritt 1: Bilde den Kehrwert des zweiten Bruchs."};
+  const STAGES_INFO = {"dw": "Wie oft passt der zweite Bruch in 1 Ganzes? Dann rechnest du auf zwei Wegen und vergleichst.", "dz1": "Verteile die Felder: Teile den Zähler, der Nenner bleibt.", "dz2": "Teile jedes Feld in kleinere Felder: Nenner mal die Zahl.", "dbg": "Wie oft passt der zweite Bruch in den ersten? Ist es eine ganze Zahl, tippe auf „ganze Zahl“.", "dbv": "Schritt 1: Mache die Brüche gleichnamig.", "dk": "Schritt 1: Bilde den Kehrwert des zweiten Bruchs."};
 
   function build(){
     const t = st.task, fehler = t.kind === 'fehler';
     $('steps').hidden = fehler; $('choice').hidden = !fehler;
+    // mehrschrittig: erst beim letzten Schritt „Prüfen“
+    $('check').textContent = !fehler && st.step < st.steps.length - 1 ? 'Nächster Schritt' : 'Prüfen';
     $('task').innerHTML = `<span class="tag">${TAGS[t.kind] || ''}</span> ${QUEST[t.kind] ? QUEST[t.kind](t) : ''}${st.kurz && !fehler ? ' Kürze das Ergebnis so weit wie möglich.' : ''}`;
     if (fehler){
       $('bigline').innerHTML = `${exprHTML(t)}${t.extra ? opS('=') + `<span class="whole" style="font-size:1.4rem">${t.extra}</span>` : ''}${opS('=')}${frv(t.wn,t.wd)}`;
@@ -557,15 +636,43 @@ footer a{color:var(--graphite)}
   const R = (x,y,w,h,fill,stroke,sw,extra) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke||'none'}" stroke-width="${sw||0}" ${extra||''}/>`;
   const Ln = (x1,y1,x2,y2,w,dash,col) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col||'var(--graphite)'}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
   const T = (x,y,s,size,anchor) => `<text x="${x}" y="${y}" fill="var(--graphite)" font-family="Patrick Hand, Comic Sans MS, cursive" font-size="${size||18}" text-anchor="${anchor||'middle'}">${s}</text>`;
-  function sketch(s){ const texts = s.match(/<text[\s\S]*?<\/text>/g) || []; return DEFS + '<g filter="url(#pencil)">' + s.replace(/<text[\s\S]*?<\/text>/g,'') + '</g>' + texts.join(''); }
-  // Streifen über mehrere Ganze: segs = [{from,to (in Feldern), fill}]
-  function wholes(X,y,W,H,U,parts,segs){
-    const uw = W/U; let s = '';
-    for (let u=0;u<U;u++) s += R(X+u*uw,y,uw,H,'var(--sheet)');
-    segs.forEach(g => s += R(X+uw*g.from/parts, y, uw*(g.to-g.from)/parts, H, g.fill));
-    for (let u=0;u<U;u++){ for (let j=1;j<parts;j++) s += Ln(X+u*uw+uw*j/parts,y,X+u*uw+uw*j/parts,y+H,1.5); s += R(X+u*uw,y,uw,H,'none','var(--graphite)',3.2); }
+  // Bruch übereinander wie in der Rechnung. xr = rechter Rand (anchor end) bzw. Mitte (anchor middle), ym = Mitte
+  function TF(xr, ym, p, q, size, anchor, prefix){
+    size = size || 19;
+    if (q === 1) return (prefix ? T(xr - String(p).length*size*0.55 - 6, ym + size*0.35, prefix, size, 'end') : '') + T(xr, ym + size*0.35, p, size, anchor || 'end');
+    const w = Math.max(String(p).length, String(q).length) * size * 0.55 + 8;
+    const cx = anchor === 'middle' ? xr : xr - w/2;
+    let s = `<text x="${cx}" y="${ym - 4}" fill="var(--graphite)" font-family="Patrick Hand, Comic Sans MS, cursive" font-size="${size}" text-anchor="middle">${p}</text>`
+          + `<text x="${cx}" y="${ym + size*0.85}" fill="var(--graphite)" font-family="Patrick Hand, Comic Sans MS, cursive" font-size="${size}" text-anchor="middle">${q}</text>`
+          + `<line x1="${cx - w/2}" y1="${ym + 1}" x2="${cx + w/2}" y2="${ym + 1}" stroke="var(--graphite)" stroke-width="2" class="fracbar"/>`;
+    if (prefix) s += T(cx - w/2 - 6, ym + size*0.35, prefix, size, 'end');
     return s;
   }
+  function sketch(s){ const texts = s.match(/<text[\s\S]*?<\/text>/g) || []; return DEFS + '<g filter="url(#pencil)">' + s.replace(/<text[\s\S]*?<\/text>/g,'') + '</g>' + texts.join(''); }
+  // Ein Ganzes hat auf beiden Seiten immer dieselbe Größe (UW × UH). Mehrere Ganze stehen nebeneinander mit kleiner Lücke.
+  const GAP = 14, UW = 152, UH = 92, CX = 300 - UW/2;
+  // Felder eines Ganzen: Spalten (durchgezogene Linien) × Zeilen (gestrichelt); fn(col,row) liefert die Füllung
+  function whole(x, y, cols, rows, fn){
+    let s = R(x,y,UW,UH,'var(--sheet)');
+    const cw = UW/cols, rh = UH/rows;
+    for (let c=0;c<cols;c++) for (let r=0;r<rows;r++){ const f = fn(c,r); if (f) s += R(x+c*cw, y+r*rh, cw, rh, f); }
+    for (let c=1;c<cols;c++) s += Ln(x+c*cw, y, x+c*cw, y+UH, 1.6);
+    for (let r=1;r<rows;r++) s += Ln(x, y+r*rh, x+UW, y+r*rh, 1.4, '6 4');
+    return s + R(x,y,UW,UH,'none','var(--graphite)',3.2);
+  }
+  // Viele Felder: in Spalten × Zeilen anordnen, damit die Felder nicht zu schmal werden
+  function grid(parts){ if (parts <= 12) return [parts,1]; for (let r=2;r<=9;r++) if (parts % r === 0 && parts/r <= 12) return [parts/r, r]; return [parts,1]; }
+  // Felder werden spaltenweise gezählt (erst von oben nach unten, dann nach rechts)
+  const segFill = (segs, rows) => (c,r) => { const i = c*rows + r, g = segs.find(g => i >= g.from && i < g.to); return g ? g.fill : null; };
+  function wholes(X, y, U, parts, segs, layout){
+    const [cols, rows] = layout || grid(parts); let s = '';
+    for (let u=0;u<U;u++){
+      const off = u*parts, local = segs.map(g => ({from:g.from-off, to:g.to-off, fill:g.fill}));
+      s += whole(X + u*(UW+GAP), y, cols, rows, segFill(local, rows));
+    }
+    return s;
+  }
+  const badge = (x,y,txt) => `<circle cx="${x}" cy="${y}" r="10" fill="var(--sheet)" stroke="var(--graphite)" stroke-width="1.2"/>` + T(x, y+5, txt, 14);
   function draw(){
     const t = st.task, showPic = st.help !== 'aus';
     $('fig').hidden = !showPic; if (!showPic) return;
@@ -573,56 +680,83 @@ footer a{color:var(--graphite)}
     $('picwrap').hidden = hide; $('hiddenpic').hidden = !hide;
     if (hide){ $('piccap').textContent = ''; return; }
     let s = '', h = 280;
-    const k = t.kind;
+    const k = t.kind, X0 = 100;
     if (k === 'mz' || k === 'mz2'){
       const U = Math.max(1, Math.ceil(t.a*t.n/t.b)), segs = [];
       for (let i=0;i<t.n;i++) segs.push({from:i*t.a, to:(i+1)*t.a, fill: i%2 ? 'url(#hY)' : 'url(#hO)'});
-      s += T(70,38,`${t.a}/${t.b}`,20,'end') + wholes(80,14,480,44,U,t.b*U/U*1,[]).replace(/^/,'');
-      s = T(70,40,`${t.a}/${t.b}`,20,'end') + wholes(80,16,480/U,40,1,t.b,[{from:0,to:t.a,fill:'url(#hO)'}]);
-      s += T(70,130,`· ${t.n}`,20,'end') + wholes(80,104,480,48,U,t.b,segs.map(g => ({from:g.from, to:g.to, fill:g.fill})).map(g => g)).replace(/x="NaN"/g,'');
-      s += T(300,200, `${t.n}-mal ${F(t.a)} = ${F(t.a*t.n)}. Ein Ganzes hat ${F(t.b)}.`, 19);
-      $('piccap').textContent = U > 1 ? 'Jedes umrandete Stück ist ein Ganzes. Die Farben wechseln bei jedem neuen Summanden.' : 'Die Farben wechseln bei jedem neuen Summanden.';
-      h = 220;
+      s += TF(X0-14, 14+UH/2, t.a, t.b, 19) + wholes(X0, 14, 1, t.b, [{from:0,to:t.a,fill:'url(#hO)'}], [t.b,1]);
+      s += T(X0-14, 130+UH/2+7, `· ${t.n}`, 20, 'end') + wholes(X0, 130, U, t.b, segs, [t.b,1]);
+      s += T(300, 130+UH+34, `${t.n}-mal ${F(t.a)} = ${F(t.a*t.n)}. Ein Ganzes hat ${F(t.b)}.`, 19);
+      $('piccap').textContent = (U > 1 ? 'Jedes umrandete Stück ist ein Ganzes, zwischen den Ganzen ist eine Lücke. ' : '') + 'Die Farben wechseln bei jedem neuen Summanden.';
+      h = 130+UH+50;
     } else if (k === 'mbb'){
-      const X=150, Y=16, W=300, H=200;
-      s += R(X,Y,W,H,'var(--sheet)') + R(X,Y,W*t.c/t.d,H,'url(#hO)');
-      s += R(X,Y,W*t.c/t.d,H*t.a/t.b,'url(#hX)');
-      for (let i=1;i<t.d;i++) s += Ln(X+W*i/t.d,Y,X+W*i/t.d,Y+H,3);
-      for (let r=1;r<t.b;r++) s += Ln(X,Y+H*r/t.b,X+W,Y+H*r/t.b,1.8,'7 5');
-      s += R(X,Y,W,H,'none','var(--graphite)',3.6);
-      s += T(300,250,`Orange: ${t.c}/${t.d} vom Beet. Davon ${t.a}/${t.b}: die gekreuzten Felder.`,18);
-      $('piccap').textContent = st.solved ? `${t.a*t.c} gekreuzte Felder von ${t.b*t.d} Feldern im Ganzen.` : 'Zähle die gekreuzten Felder und alle Felder des Beets.';
-      h = 270;
-    } else if (k === 'dz1' || k === 'dz2'){
-      const X=150, Y=16, W=300, H=200;
-      s += R(X,Y,W,H,'var(--sheet)') + R(X,Y,W*t.a/t.b,H,'url(#hO)');
-      s += R(X,Y,W*t.a/t.b,H/t.n,'url(#hY)');
-      for (let i=1;i<t.b;i++) s += Ln(X+W*i/t.b,Y,X+W*i/t.b,Y+H,3);
-      for (let r=1;r<t.n;r++) s += Ln(X,Y+H*r/t.n,X+W,Y+H*r/t.n,1.8,'7 5');
-      s += R(X,Y,W,H,'none','var(--graphite)',3.6);
-      s += T(300,250,`${t.a}/${t.b} wird auf ${t.n} gleiche Teile verteilt. Gelb ist ein Teil davon.`,18);
-      $('piccap').textContent = `Jedes Feld ist in ${t.n} kleinere Felder geteilt. Das Ganze hat jetzt ${t.b*t.n} Felder.`;
-      h = 270;
-    } else if (k === 'dbg' || k === 'dbv' || k === 'dk'){
-      const N = (k === 'dbv' && t.N) ? t.N : lcm(t.b,t.d), x = t.a*N/t.b, y = t.c*N/t.d;
-      const X = 110, W = 460, H = 40;
-      s += T(X-12,40,`${t.a}/${t.b}`,20,'end') + wholes(X,16,W,H,1,N,[{from:0,to:x,fill:'url(#hO)'}]);
+      s += whole(CX, 14, t.d, t.b, (c,r) => c < t.c ? (r < t.a ? 'url(#hX)' : 'url(#hO)') : null);
+      s += T(300, 14+UH+32, `Orange: ${t.c}/${t.d} vom Ganzen. Davon ${t.a}/${t.b}: die gekreuzten Felder.`, 18);
+      $('piccap').textContent = st.solved ? `${t.a*t.c} gekreuzte Felder von ${t.b*t.d} Feldern im Ganzen.` : 'Zähle die gekreuzten Felder und alle Felder des Ganzen.';
+      h = 14+UH+48;
+    } else if (k === 'dz1'){
+      const q = t.a/t.n, fw = UW/t.b;
+      s += whole(CX, 14, t.b, 1, c => c < q ? 'url(#hY)' : c < t.a ? 'url(#hO)' : null);
+      for (let g=0; g<t.n; g++) s += T(CX+fw*(g*q+q/2), 14+UH+22, `${g+1}`, 17);
+      s += T(300, 14+UH+54, `${t.a}/${t.b} wird auf ${t.n} gleiche Teile verteilt. Jeder Teil bekommt ${F(q)}.`, 18);
+      $('piccap').textContent = `Die ${t.a} farbigen Felder lassen sich gut auf ${t.n} Teile verteilen: ${t.a} : ${t.n} = ${q}. Gelb ist ein Teil. Das Ganze und die Felder bleiben gleich, der Nenner bleibt ${t.b}.`;
+      h = 14+UH+70;
+    } else if (k === 'dz2'){
+      s += whole(CX, 14, t.b, t.n, (c,r) => c < t.a ? (r === 0 ? 'url(#hY)' : 'url(#hO)') : null);
+      s += T(300, 14+UH+32, `${t.a}/${t.b} wird auf ${t.n} gleiche Teile verteilt. Gelb ist ein Teil davon.`, 18);
+      $('piccap').textContent = `Das Ganze bleibt gleich groß. Jedes Feld ist in ${t.n} kleinere Felder geteilt, darum hat das Ganze jetzt ${t.b*t.n} Felder.`;
+      h = 14+UH+48;
+    } else if (k === 'dbg' || k === 'dbv' || k === 'dk' || k === 'dw'){
+      // Bruchstreifen: beide Ganze gleich lang, untereinander. Durchgezogene Linien = Einteilung des Bruchs, gestrichelt = feinere Felder
+      // „Warum der Kehrwert?“ Schritt 1: oben 1 Ganzes (d/d) statt a/b
+      const one = k === 'dw' && st.step === 0 && !st.solved, A = one ? t.d : t.a, B = one ? t.d : t.b;
+      const N = one ? t.d : (k === 'dbv' && t.N) ? t.N : lcm(t.b,t.d), x = A*N/B, y = t.c*N/t.d;
+      const SW = 440, SH = 46, SX = 300 - SW/2, fw = SW/N, Y1 = 14, Y2 = Y1 + SH + 62;
+      const strip = (yy, coarse, segs) => {
+        let r = R(SX, yy, SW, SH, 'var(--sheet)');
+        segs.forEach(g => { r += R(SX + g.from*fw, yy, (g.to-g.from)*fw, SH, g.fill); });
+        for (let i=1;i<N;i++) r += i % coarse === 0 ? Ln(SX+i*fw, yy, SX+i*fw, yy+SH, 1.6) : Ln(SX+i*fw, yy+3, SX+i*fw, yy+SH-3, 1.1, '5 4');
+        return r + R(SX, yy, SW, SH, 'none', 'var(--graphite)', 3.2);
+      };
+      // oben der erste Bruch (Dividend) a/b, eingeteilt in Gruppen so groß wie c/d; unten der Teiler c/d
       const segs = []; let pos = 0, i = 0;
-      while (pos < x){ const to = Math.min(pos+y, x); segs.push({from:pos, to, fill: i%2 ? 'url(#hY)' : 'url(#hX)'}); pos += y; i++; }
-      s += T(X-12,108,`${t.c}/${t.d}`,20,'end') + wholes(X,84,W,H,1,N,segs);
-      segs.forEach((g,j) => { const full = g.to - g.from === y; s += T(X+W*(g.from+g.to)/2/N, 150, full ? `${j+1}` : `${g.to-g.from}/${y}`, 17); });
-      s += T(300,196, `Wie oft passt ${t.c}/${t.d} in ${t.a}/${t.b}? ${st.solved ? 'Ergebnis: '+fmt(x/gcd(x,y), y/gcd(x,y))+'-mal.' : ''}`, 19);
-      $('piccap').textContent = `Beide Brüche mit ${N} gleich großen Feldern: ${t.c}/${t.d} sind ${F(y)}, ${t.a}/${t.b} sind ${F(x)}.`;
-      h = 220;
+      while (pos < x){ const to = Math.min(pos+y, x); segs.push({from:pos, to, fill: to-pos < y ? 'url(#hX)' : i%2 ? 'url(#hO)' : 'url(#hY)'}); pos += y; i++; }
+      s += (one ? T(SX-14, Y1+SH/2+8, '1', 24, 'end') : TF(SX-14, Y1+SH/2, A, B, 19)) + strip(Y1, N/B, segs);
+      segs.forEach(g => { if (g.to < N) s += Ln(SX+g.to*fw, Y1-6, SX+g.to*fw, Y1+SH+6, 2.4, null, 'var(--orange)'); });
+      segs.forEach((g,j) => {
+        const n = g.to-g.from, mx = SX + (g.from + n/2)*fw;
+        s += n === y ? badge(mx, Y1+SH+20, `${j+1}`) : TF(mx, Y1+SH+26, n, y, 15, 'middle');
+      });
+      // Rest wie bei der Multiplikation: gekreuzt = „davon“-Teil der Gruppe (r/y von c/d)
+      const rest = x % y;
+      s += TF(SX-14, Y2+SH/2, t.c, t.d, 19) + strip(Y2, N/t.d, rest ? [{from:0, to:rest, fill:'url(#hX)'}, {from:rest, to:y, fill:'url(#hY)'}] : [{from:0, to:y, fill:'url(#hY)'}]);
+      if (rest){
+        s += Ln(SX+rest*fw, Y2-6, SX+rest*fw, Y2+SH+6, 2.4, null, 'var(--orange)') + Ln(SX+y*fw, Y2-6, SX+y*fw, Y2+SH+6, 2.4, null, 'var(--orange)');
+        s += T(300, Y2+SH+26, `Eine Gruppe (${t.c}/${t.d}) hat ${F(y)}. Der Rest ${V(rest,'ist','sind')} ${F(rest)} davon: ${rest}/${y} von ${t.c}/${t.d}.`, 17);
+      }
+      const Yq = Y2+SH+(rest ? 58 : 36);
+      s += T(300, Yq, `Wie oft passt ${t.c}/${t.d} in ${one ? '1 Ganzes' : t.a+'/'+t.b}? ${st.solved || (one && st.step > 0) ? 'Ergebnis: '+fmt(x/gcd(x,y), y/gcd(x,y))+'-mal.' : ''}`, 19);
+      h = Yq + 16;
+      if (k === 'dw' && st.solved){
+        // beide Wege nebeneinander: gleiches Ergebnis
+        const g = gcd(x,y), line = (yy, txt) => R(70, yy-24, 460, 34, 'var(--yellow-soft)', 'var(--graphite)', 1.4) + T(300, yy, txt, 18);
+        s += line(h+30, `Weg 1, gleichnamig: ${x}/${N} : ${y}/${N} = ${x} : ${y} = ${fmt(x/g, y/g)}`);
+        s += line(h+74, `Weg 2, mit dem Kehrwert: ${t.a}/${t.b} · ${t.d}/${t.c} = ${fmt(x/g, y/g)}`);
+        s += T(300, h+112, 'Beide Wege geben dasselbe Ergebnis.', 19);
+        h += 126;
+      }
+      $('piccap').textContent = one
+        ? `Bruchstreifen: oben 1 Ganzes mit ${F(N)}, eingeteilt in Gruppen so groß wie ${t.c}/${t.d}. Unten: ${t.c}/${t.d} ${V(y,'ist','sind')} ${F(y)}.`
+        : `Bruchstreifen mit ${N} gleich großen Feldern. Oben: ${t.a}/${t.b} ${V(x,'ist','sind')} ${F(x)}, eingeteilt in Gruppen so groß wie ${t.c}/${t.d}. Unten: ${t.c}/${t.d} ${V(y,'ist','sind')} ${F(y)}.`;
     } else if (k === 'fehler'){
       const vals = [t.wn/t.wd, t.rn/t.rd, t.a/t.b];
-      const U = Math.max(1, Math.ceil(Math.max(...vals) - 1e-9)), X = 170, W = 400, H = 36, uw = W/U;
-      const row = (y, label, p, q, fill) => { let r = T(X-12,y+25,label,18,'end'); for (let u=0;u<U;u++) r += R(X+u*uw,y,uw,H,'var(--sheet)'); r += R(X,y,uw*p/q,H,fill); for (let u=0;u<U;u++) r += R(X+u*uw,y,uw,H,'none','var(--graphite)',3); return r; };
-      s += row(14, `${t.a}/${t.b}`, t.a, t.b, 'url(#hO)');
-      s += row(66, `${MUL?'Max':'Mia'}: ${fmt(t.wn,t.wd)}`, t.wn, t.wd, 'url(#hX)');
-      if (st.solved) s += row(118, `richtig: ${fmt(t.rn/gcd(t.rn,t.rd), t.rd/gcd(t.rn,t.rd))}`, t.rn, t.rd, 'url(#hY)');
-      $('piccap').textContent = (U > 1 ? 'Jedes umrandete Stück ist ein Ganzes. ' : '') + (MUL ? (t.n ? `Malnehmen mit ${t.n} heißt: ${t.n}-mal so viel.` : 'Ein Teil von einem Teil ist kleiner als beide Brüche.') : (t.n ? `Teilen durch ${t.n} heißt: weniger als vorher.` : 'Vergleiche die Längen.'));
-      h = st.solved ? 170 : 118;
+      const U = Math.max(1, Math.ceil(Math.max(...vals) - 1e-9)), X = X0, step = UH+16;
+      const row = (y, pre, lp, lq, p, q, fill) => TF(X-12, y+UH/2, lp, lq, 18, 'end', pre) + wholes(X, y, U, q, [{from:0,to:p,fill}]);
+      s += row(14, '', t.a, t.b, t.a, t.b, 'url(#hO)');
+      s += row(14+step, (MUL?'Max':'Mia')+':', t.wn, t.wd, t.wn, t.wd, 'url(#hX)');
+      if (st.solved) s += row(14+2*step, 'richtig:', t.rn/gcd(t.rn,t.rd), t.rd/gcd(t.rn,t.rd), t.rn, t.rd, 'url(#hY)');
+      $('piccap').textContent = (U > 1 ? 'Jedes umrandete Stück ist ein Ganzes. ' : '') + 'Alle Ganzen sind gleich groß. ' + (MUL ? (t.n ? `Malnehmen mit ${t.n} heißt: ${t.n}-mal so viel.` : 'Ein Teil von einem Teil ist kleiner als beide Brüche.') : (t.n ? `Teilen durch ${t.n} heißt: weniger als vorher.` : 'Vergleiche die gefärbten Flächen.'));
+      h = 14 + (st.solved ? 3 : 2)*step;
     }
     $('pic').setAttribute('viewBox', `0 0 600 ${h}`);
     $('pic').innerHTML = sketch(s);
@@ -649,7 +783,7 @@ footer a{color:var(--graphite)}
     st.revealed = true; build(); setFb('ok', msg); $('next').focus({preventScroll:true});
   }
   function check(){
-    const t = st.task; if (st.solved) return;
+    const t = st.task; if (st.solved){ const f = $('fb'), nx = $('next').textContent.trim(); if (!f.textContent.includes(nx)) f.textContent += ` Die Aufgabe ist gelöst. Tippe auf „${nx}“.`; $('next').focus({preventScroll:true}); return; }
     if (t.kind === 'fehler'){
       if (!st.pick) return setFb('bad','Wähle zuerst eine Aussage aus.');
       if (st.pick === 'right') return win(`Genau! Richtig ist ${fmt(t.rn/gcd(t.rn,t.rd), t.rd/gcd(t.rn,t.rd))}. Im Bild siehst du den Unterschied.`);
@@ -683,11 +817,12 @@ footer a{color:var(--graphite)}
       mz: `Tipp: Zähle alle gefärbten Felder zusammen: ${t.n}-mal ${t.a}.`,
       mz2: st.hints === 1 ? `Tipp: Stell es dir als Plusaufgabe vor: ${Array(t.n).fill(t.a+'/'+t.b).join(' + ')}.` : `Tipp: Zähler mal ${t.n}: ${t.a} · ${t.n}. Der Nenner bleibt ${t.b}.`,
       mbb: st.hints === 1 ? `Tipp: ${t.a}/${t.b} · ${t.c}/${t.d} heißt ${t.a}/${t.b} von ${t.c}/${t.d}. Zähle im Beet die gekreuzten Felder.` : `Tipp: Zähler mal Zähler (${t.a} · ${t.c}), Nenner mal Nenner (${t.b} · ${t.d}).`,
-      dz1: st.hints === 1 ? `Tipp: Verteile die ${F(t.a)} auf ${t.n} Kinder. Wie viele Felder bekommt jedes?` : `Tipp: ${t.a} : ${t.n} = ${t.a/t.n}. Der Nenner bleibt ${t.b}.`,
-      dz2: st.hints === 1 ? `Tipp: ${F(t.a)} lassen sich nicht gut auf ${t.n} verteilen. Teile jedes Feld in ${t.n} kleinere Felder.` : `Tipp: Nenner mal ${t.n}: ${t.b} · ${t.n} = ${t.b*t.n}. Der Zähler bleibt ${t.a}.`,
-      dbg: `Tipp: Wie oft passen ${F(t.c)} in ${F(t.a)}? Rechne ${t.a} : ${t.c}. Bleibt etwas übrig, wird das Ergebnis ein Bruch.`,
+      dz1: st.hints === 1 ? `Tipp: Verteile ${t.a === 1 ? 'das eine Feld' : 'die ' + F(t.a)} auf ${t.n} Kinder. Wie viele Felder bekommt jedes?` : `Tipp: ${t.a} : ${t.n} = ${t.a/t.n}. Der Nenner bleibt ${t.b}.`,
+      dz2: st.hints === 1 ? `Tipp: ${F(t.a)} ${V(t.a,'lässt','lassen')} sich nicht gut auf ${t.n} verteilen. Teile jedes Feld in ${t.n} kleinere Felder.` : `Tipp: Nenner mal ${t.n}: ${t.b} · ${t.n} = ${t.b*t.n}. Der Zähler bleibt ${t.a}.`,
+      dbg: `Tipp: ${passt(t.a, t.c)}`,
+      dw: st.step === 0 ? `Tipp: 1 Ganzes sind ${F(t.d)}. ${passt(t.d, t.c)}` : st.step === 1 ? `Tipp: ${passt(t.a*lcm(t.b,t.d)/t.b, t.c*lcm(t.b,t.d)/t.d)}` : `Tipp: Zähler mal Zähler (${t.a} · ${t.d}), Nenner mal Nenner (${t.b} · ${t.c}).`,
       dk: st.step === 0 ? `Tipp: Beim Kehrwert tauschen Zähler und Nenner: aus ${t.c}/${t.d} wird ${t.d}/${t.c}.` : `Tipp: Zähler mal Zähler (${t.a} · ${t.d}), Nenner mal Nenner (${t.b} · ${t.c}).`,
-      dbv: st.step === 0 ? `Tipp: Zähle die Vielfachen des kleineren Nenners ${Math.min(t.b,t.d)} auf: ${Array.from({length:6},(_,i)=>Math.min(t.b,t.d)*(i+1)).join(', ')} … Welche passt auch zu ${Math.max(t.b,t.d)}?` : st.step === 1 ? `Tipp: Die Zahl über dem Gleichheitszeichen sagt dir, womit du malnimmst.` : `Tipp: Der gemeinsame Nenner fällt weg. Rechne ${t.x} : ${t.y}.`
+      dbv: st.step === 0 ? `Tipp: Zähle die Vielfachen des kleineren Nenners ${Math.min(t.b,t.d)} auf: ${Array.from({length:6},(_,i)=>Math.min(t.b,t.d)*(i+1)).join(', ')} … Welche passt auch zu ${Math.max(t.b,t.d)}?` : st.step === 1 ? `Tipp: Die Zahl über dem Gleichheitszeichen sagt dir, womit du malnimmst.` : `Tipp: Der gemeinsame Nenner fällt weg. ${passt(t.x, t.y)}`
     };
     setFb('tip', H[k] || 'Tipp: Rechne Schritt für Schritt.');
   }
@@ -734,8 +869,8 @@ footer a{color:var(--graphite)}
   }
   function hideFinish(){ $('finish').hidden = true; document.querySelector('.appswitch').hidden = false; document.querySelector('section.card').hidden = false; }
 
-  const TAGS = {"dz1": "Bruch : Zahl", "dz2": "Bruch : Zahl", "dbg": "Bruch : Bruch", "dbv": "Bruch : Bruch", "dk": "Kehrwert", "fehler": "Fehler finden"};
-  const QUEST = {dz1: t => `Verteile ${t.a}/${t.b} auf ${t.n} gleiche Teile.`, dz2: t => `Verteile ${t.a}/${t.b} auf ${t.n} gleiche Teile.`, dbg: t => `Wie oft passt ${t.c}/${t.d} in ${t.a}/${t.b}?`, dbv: t => `Wie oft passt ${t.c}/${t.d} in ${t.a}/${t.b}?`, dk: t => 'Dividiere mit dem Kehrwert.', fehler: t => 'Mia rechnet so. Stimmt das?'};
+  const TAGS = {"dz1": "Bruch : Zahl", "dz2": "Bruch : Zahl", "dbg": "Bruch : Bruch", "dbv": "Bruch : Bruch", "dk": "Kehrwert", "dw": "Warum Kehrwert?", "fehler": "Fehler finden"};
+  const QUEST = {dw: t => `Rechne ${t.a}/${t.b} : ${t.c}/${t.d} auf zwei Wegen.`, dz1: t => `Verteile ${t.a}/${t.b} auf ${t.n} gleiche Teile.`, dz2: t => `Verteile ${t.a}/${t.b} auf ${t.n} gleiche Teile.`, dbg: t => `Wie oft passt ${t.c}/${t.d} in ${t.a}/${t.b}?`, dbv: t => `Wie oft passt ${t.c}/${t.d} in ${t.a}/${t.b}?`, dk: t => 'Dividiere mit dem Kehrwert.', fehler: t => 'Mia rechnet so. Stimmt das?'};
 
   function seg(id, key, cast){
     $(id).querySelectorAll('button').forEach(bt => bt.addEventListener('click', () => {
@@ -752,6 +887,16 @@ footer a{color:var(--graphite)}
   }));
   $('reveal').addEventListener('click', () => { st.revealed = true; draw(); });
   $('check').addEventListener('click', check);
+  $('steps').addEventListener('click', e => {
+    const b = e.target.closest('.anstog button'); if (!b) return;
+    const w = b.closest('.answ'), dIn = $(w.dataset.d), nIn = w.querySelector('input');
+    if (!nIn || nIn.readOnly) return;
+    const isInt = b.dataset.m === 'int';
+    w.classList.toggle('int', isInt);
+    w.querySelectorAll('.anstog button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (isInt && dIn) dIn.value = '';
+    nIn.focus({preventScroll:true});
+  });
   $('hint').addEventListener('click', hint);
   $('next').addEventListener('click', () => {
     if (st.app === 'path' && path.prog[path.stage] >= STAGES[path.stage].goal && path.stage < STAGES.length-1){ goStage(path.stage+1); return; }
@@ -762,6 +907,84 @@ footer a{color:var(--graphite)}
   $('finish-reset').addEventListener('click', () => { path.stage = 0; path.unlocked = 0; path.prog = STAGES.map(()=>0); savePath(); hideFinish(); document.querySelectorAll('#seg-app button')[0].click(); });
 
   applyStage(); newTask();
+})();
+</script>
+<div id="kp" hidden role="group" aria-label="Ziffernblock">
+  <div class="kp-keys">
+    <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Löschen">⌫</button><button type="button" data-k="next" class="kp-wide" id="kp-next">weiter →</button>
+  </div>
+</div>
+<script>
+/* iPad: eigener Ziffernblock statt Systemtastatur, Felder ohne Autokorrektur */
+(() => {
+  const touch = (navigator.maxTouchPoints || 0) > 0 || matchMedia('(pointer:coarse)').matches;
+  const kp = document.getElementById('kp'), nextBtn = document.getElementById('kp-next');
+  let last = null;
+  const sel = 'input[inputmode="numeric"],input[inputmode="none"],input.nbox';
+  const fields = () => [...document.querySelectorAll(sel)].filter(el =>
+    !el.readOnly && !el.disabled && el.offsetParent !== null && !el.closest('[hidden]'));
+  function prep(el){
+    el.setAttribute('autocorrect','off'); el.setAttribute('autocapitalize','off');
+    el.setAttribute('spellcheck','false'); el.setAttribute('autocomplete','off');
+    el.setAttribute('enterkeyhint','done');
+    if (touch) el.setAttribute('inputmode','none');
+  }
+  function target(){
+    const f = fields(); if (!f.length) return null;
+    const a = document.activeElement;
+    if (f.includes(a)) return a;
+    if (last && f.includes(last)) return last;
+    return f.find(el => el.value === '') || f[0];
+  }
+  function mark(){
+    const t = target(), f = fields();
+    document.querySelectorAll('input.kp-active').forEach(el => { if (el !== t) el.classList.remove('kp-active'); });
+    if (t && !t.classList.contains('kp-active')) t.classList.add('kp-active');
+    const ck = document.getElementById('check'), ckTxt = ck ? ck.textContent.trim() : 'Prüfen';
+    const lastOne = !!t && f.indexOf(t) === f.length - 1, txt = lastOne ? (ckTxt === 'Prüfen' ? 'prüfen ✓' : 'nächster Schritt') : 'weiter →';
+    if (nextBtn.textContent !== txt) nextBtn.textContent = txt;
+    nextBtn.classList.toggle('kp-go', lastOne);
+  }
+  function refresh(){
+    document.querySelectorAll(sel).forEach(prep);
+    if (!touch) return;
+    const on = fields().length > 0;
+    kp.hidden = !on; document.body.classList.toggle('kp-on', on);
+    mark();
+  }
+  function keepVisible(el){
+    const r = el.getBoundingClientRect(), kh = kp.hidden ? 0 : kp.offsetHeight;
+    if (r.bottom > innerHeight - kh - 12 || r.top < 8) el.scrollIntoView({block:'center', behavior:'smooth'});
+  }
+  document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches(sel)) { last = e.target; if (touch) mark(); } });
+  /* Tippen auf den Ziffernblock nimmt dem Feld nicht den Fokus */
+  kp.addEventListener('pointerdown', e => e.preventDefault());
+  kp.addEventListener('mousedown', e => e.preventDefault());
+  kp.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const t = target(); if (!t) return;
+    const k = b.dataset.k;
+    if (k === 'del') t.value = t.value.slice(0, -1);
+    else if (k === 'next') {
+      const f = fields(), i = f.indexOf(t);
+      if (i < f.length - 1) { last = f[i + 1]; f[i + 1].focus({preventScroll:true}); keepVisible(f[i + 1]); mark(); return; }
+      t.focus({preventScroll:true});
+      t.dispatchEvent(new KeyboardEvent('keydown', {key:'Enter', code:'Enter', keyCode:13, bubbles:true}));
+      setTimeout(refresh, 60); return;
+    }
+    else if (t.value.length < 4) t.value += k;
+    last = t; t.focus({preventScroll:true});
+    t.dispatchEvent(new Event('input', {bubbles:true}));
+    keepVisible(t); mark();
+  });
+  let q = null;
+  new MutationObserver(ms => {
+    if (ms.every(m => kp.contains(m.target) || (m.attributeName === 'class' && m.target.tagName === 'INPUT'))) return;
+    if (!q) q = requestAnimationFrame(() => { q = null; refresh(); });
+  })
+    .observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['hidden','readonly','disabled','class','style']});
+  addEventListener('resize', refresh);
+  refresh();
 })();
 </script>
 </body>
