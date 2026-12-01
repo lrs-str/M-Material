@@ -218,9 +218,10 @@ body.kp-on{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 /* iPad quer: oben etwas kompakter, damit Aufgabe und Bild mehr Platz haben */
 @media (orientation:landscape) and (max-height:900px){ main{gap:12px;padding-top:12px} h1{font-size:2.2rem} .sub{margin-top:4px} }
 </style>
-</head>
+<style id="back-css">.back{display:inline-block;margin:0 0 6px;padding:8px 14px;min-height:44px;font-family:var(--hand);font-size:1.1rem;color:var(--graphite);text-decoration:none;border:2px solid var(--graphite);border-radius:10px 14px 9px 12px;background:var(--sheet);box-shadow:2px 3px 0 var(--graphite)}.back:active{transform:translate(2px,3px);box-shadow:none}</style></head>
 <body>
 <main>
+<a class="back" href="index.html">← Alle Übungen</a>
   <header>
     <div>
       <h1>Brüche multiplizieren üben</h1>
@@ -488,7 +489,26 @@ body.kp-on{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
         return [false, `Denk an das Beet: ${t.a}/${t.b} von ${t.c}/${t.d}. Zähle die doppelt gefärbten Felder und alle Felder.`];
       }});
     }
-    if (k === 'dz1' || k === 'dz2'){
+    if (k === 'dz2'){
+      // Zwischenschritt: erst mit n erweitern, dann den Zähler teilen
+      const A = t.a*t.n, B = t.b*t.n;
+      S.push({label:'Erweitern', html:`${fr(t.a,t.b)}${eq(t.n)}${frIn('e1','e2')}`, ids:['e1','e2'], check:() => {
+        const p = num('e1'), q = den('e2'); if (isNaN(p)) return [null,'Trage Zähler und Nenner ein.'];
+        if (p === A && q === B) return [true, `Richtig! ${t.a}/${t.b} = ${A}/${B}. Jedes Feld ist jetzt in ${t.n} kleinere Felder geteilt. ${F(A)} ${V(A,'lässt','lassen')} sich gut auf ${t.n} verteilen.`];
+        if (eqv(p,q,t.a,t.b)) return [false, `Das ist gleich groß, aber erweitere mit ${t.n}: Zähler und Nenner mal ${t.n}.`];
+        if (p === A || q === B) return [false, `Zähler und Nenner werden beide mal ${t.n} genommen.`];
+        return [false, `Erweitern mit ${t.n}: ${t.a} · ${t.n} und ${t.b} · ${t.n}.`];
+      }});
+      S.push({label:'Teilen', html:`${fr(A,B)}${opS(':')}<span class="whole">${t.n}</span>${opS('=')}${frIn('p1','q1')}`, ids:['p1','q1'], check:() => {
+        const p = num('p1'), q = den('q1'); if (isNaN(p)) return [null,'Trage Zähler und Nenner ein.'];
+        if (eqv(p,q,t.a,B)){ result(p,q); return [true, `Richtig! ${A}/${B} : ${t.n} = ${fmt(p,q)}. ${F(A)} verteilt auf ${t.n} sind ${F(t.a)}. Also ist ${t.a}/${t.b} : ${t.n} = ${fmt(t.a,B)}: Der Nenner wird mal ${t.n} genommen.`]; }
+        if (eqv(p,q,A*t.n,B)) return [false, `Du hast malgenommen. Beim Teilen durch ${t.n} wird es weniger: Verteile die ${F(A)} auf ${t.n} gleiche Teile.`];
+        if (eqv(p,q,A,B)) return [false, `Das ist so groß wie vorher. Teile den Zähler: ${A} : ${t.n}. Der Nenner bleibt ${B}.`];
+        if (q === B) return [false, `Der Nenner stimmt. Teile den Zähler: ${A} : ${t.n}.`];
+        return [false, `Teile den Zähler: ${A} : ${t.n}. Der Nenner bleibt ${B}.`];
+      }});
+    }
+    if (k === 'dz1'){
       S.push({label:'Ergebnis', html:`${exprHTML(t)}${opS('=')}${frIn('p1','q1')}`, ids:['p1','q1'], check:() => {
         const p = num('p1'), q = den('q1'); if (isNaN(p)) return [null,'Trage Zähler und Nenner ein.'];
         if (eqv(p,q,t.a,t.b*t.n)){ result(p,q); return [true, k === 'dz1'
@@ -690,8 +710,9 @@ body.kp-on{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
       $('piccap').textContent = (U > 1 ? 'Jedes umrandete Stück ist ein Ganzes, zwischen den Ganzen ist eine Lücke. ' : '') + 'Die Farben wechseln bei jedem neuen Summanden.';
       h = 130+UH+50;
     } else if (k === 'mbb'){
-      s += whole(CX, 14, t.d, t.b, (c,r) => c < t.c ? (r < t.a ? 'url(#hX)' : 'url(#hO)') : null);
-      s += T(300, 14+UH+32, `Orange: ${t.c}/${t.d} vom Ganzen. Davon ${t.a}/${t.b}: die gekreuzten Felder.`, 18);
+      // erster Faktor a/b: Schraffur (Spalten), zweiter Faktor c/d davon: gekreuzt (Zeilen)
+      s += whole(CX, 14, t.b, t.d, (c,r) => c < t.a ? (r < t.c ? 'url(#hX)' : 'url(#hO)') : null);
+      s += T(300, 14+UH+32, `Orange: ${t.a}/${t.b} vom Ganzen. Davon ${t.c}/${t.d}: die gekreuzten Felder.`, 18);
       $('piccap').textContent = st.solved ? `${t.a*t.c} gekreuzte Felder von ${t.b*t.d} Feldern im Ganzen.` : 'Zähle die gekreuzten Felder und alle Felder des Ganzen.';
       h = 14+UH+48;
     } else if (k === 'dz1'){
@@ -818,7 +839,7 @@ body.kp-on{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
       mz2: st.hints === 1 ? `Tipp: Stell es dir als Plusaufgabe vor: ${Array(t.n).fill(t.a+'/'+t.b).join(' + ')}.` : `Tipp: Zähler mal ${t.n}: ${t.a} · ${t.n}. Der Nenner bleibt ${t.b}.`,
       mbb: st.hints === 1 ? `Tipp: ${t.a}/${t.b} · ${t.c}/${t.d} heißt ${t.a}/${t.b} von ${t.c}/${t.d}. Zähle im Beet die gekreuzten Felder.` : `Tipp: Zähler mal Zähler (${t.a} · ${t.c}), Nenner mal Nenner (${t.b} · ${t.d}).`,
       dz1: st.hints === 1 ? `Tipp: Verteile ${t.a === 1 ? 'das eine Feld' : 'die ' + F(t.a)} auf ${t.n} Kinder. Wie viele Felder bekommt jedes?` : `Tipp: ${t.a} : ${t.n} = ${t.a/t.n}. Der Nenner bleibt ${t.b}.`,
-      dz2: st.hints === 1 ? `Tipp: ${F(t.a)} ${V(t.a,'lässt','lassen')} sich nicht gut auf ${t.n} verteilen. Teile jedes Feld in ${t.n} kleinere Felder.` : `Tipp: Nenner mal ${t.n}: ${t.b} · ${t.n} = ${t.b*t.n}. Der Zähler bleibt ${t.a}.`,
+      dz2: st.step === 0 ? `Tipp: ${F(t.a)} ${V(t.a,'lässt','lassen')} sich nicht gut auf ${t.n} verteilen. Teile jedes Feld in ${t.n} kleinere Felder: Zähler und Nenner mal ${t.n}.` : `Tipp: ${F(t.a*t.n)} verteilt auf ${t.n}: ${t.a*t.n} : ${t.n} = ${t.a}. Der Nenner bleibt ${t.b*t.n}.`,
       dbg: `Tipp: ${passt(t.a, t.c)}`,
       dw: st.step === 0 ? `Tipp: 1 Ganzes sind ${F(t.d)}. ${passt(t.d, t.c)}` : st.step === 1 ? `Tipp: ${passt(t.a*lcm(t.b,t.d)/t.b, t.c*lcm(t.b,t.d)/t.d)}` : `Tipp: Zähler mal Zähler (${t.a} · ${t.d}), Nenner mal Nenner (${t.b} · ${t.c}).`,
       dk: st.step === 0 ? `Tipp: Beim Kehrwert tauschen Zähler und Nenner: aus ${t.c}/${t.d} wird ${t.d}/${t.c}.` : `Tipp: Zähler mal Zähler (${t.a} · ${t.d}), Nenner mal Nenner (${t.b} · ${t.c}).`,

@@ -1,33 +1,36 @@
-# Bruchrechnen üben
+# Bruchrechnung üben – Klasse 6
 
-Interaktive Übungsseiten zur Bruchrechnung für Klasse 6, im Bleistift-Stil auf Karopapier.
+Interaktive Übungsseiten zur Bruchrechnung im Stil eines Karohefts. Jede Seite ist eine einzelne HTML-Datei ohne Installation; sie läuft im Browser am Computer und auf dem iPad.
 
-| Seite | Inhalt |
-| --- | --- |
-| [erweitern-kuerzen.html](erweitern-kuerzen.html) | Erweitern und Kürzen (verfeinern/vergröbern), Streifentafel |
-| [addieren.html](addieren.html) | Brüche addieren Schritt für Schritt |
-| [subtrahieren.html](subtrahieren.html) | Brüche subtrahieren Schritt für Schritt |
-| [multiplizieren.html](multiplizieren.html) | Bruch mal Zahl, dann Bruch mal Bruch |
-| [dividieren.html](dividieren.html) | Bruch durch Zahl, dann Bruch durch Bruch, Kehrwert |
+## Seiten
 
-Startseite: `index.html`
+| Datei | Thema |
+|---|---|
+| `index.html` | Übersicht mit allen Themen |
+| `erweitern-kuerzen.html` | Erweitern und Kürzen |
+| `zahlenstrahl.html` | Brüche am Zahlenstrahl |
+| `addieren.html` | Brüche addieren |
+| `subtrahieren.html` | Brüche subtrahieren |
+| `multiplizieren.html` | Brüche multiplizieren |
+| `dividieren.html` | Brüche dividieren (mit Station „Warum der Kehrwert?“) |
 
-## Veröffentlichen mit GitHub Pages
+Jede Seite hat einen **Übungsweg** mit aufeinander aufbauenden Stationen und einen Modus **Freies Üben**. Hilfen: Bildhilfe (sofort / erst im Kopf / aus) und Tipp. Der Fortschritt wird im Browser des Geräts gespeichert (localStorage).
 
-1. Alle Dateien dieses Ordners in ein GitHub-Repository hochladen.
-2. Im Repository: Settings → Pages → Branch `main`, Ordner `/ (root)` → Save.
-3. Nach kurzer Zeit ist die Seite unter `https://<benutzername>.github.io/<repository>/` erreichbar.
+Auf Touch-Geräten (iPad) erscheint ein eigener Ziffernblock statt der Systemtastatur.
 
-Die Seiten brauchen keinen Server und keine Installation. Die Handschrift-Schrift wird von Google Fonts geladen.
+## Nutzung
+
+- **Lokal:** Ordner entpacken und `index.html` im Browser öffnen.
+- **GitHub Pages:** Dateien in ein Repository legen, unter *Settings → Pages* den Branch auswählen. Die Startseite ist `index.html`.
+
+Die Schrift „Patrick Hand“ wird von Google Fonts geladen. Ohne Internet wird eine Ersatzschrift verwendet; die Seiten funktionieren trotzdem.
+
+## Quellen
+
+Die Seiten enthalten veränderte und erweiterte Aufgabenideen, Darstellungen und Satzbausteine aus den Diagnose- und Förderbausteinen von *Mathe sicher können* (Prediger, S., Selter, C., Hußmann, S. & Nührenbörger, M. (Hrsg.). *Mathe sicher können: Diagnose- und Förderkonzept zur Sicherung mathematischer Basiskompetenzen. Brüche, Prozente, Dezimalzahlen*. Cornelsen). Open Educational Resources unter https://mathe-sicher-koennen.dzlm.de/. Die vollständigen Quellenangaben stehen in der Fußzeile jeder Seite.
 
 ## Lizenz
 
-Alle Übungsseiten stehen unter **CC BY-NC-SA 4.0** (Namensnennung – Nicht kommerziell – Weitergabe unter gleichen Bedingungen). Details in der Datei `LICENSE`.
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de) – Namensnennung, nicht kommerziell, Weitergabe unter gleichen Bedingungen. Siehe `LICENSE`.
 
-## Quelle
-
-Die Seiten enthalten veränderte und erweiterte Aufgabenideen, Darstellungen und Satzbausteine aus:
-
-Schink, Andrea, Pöhler-Friedrich, Birte, Prediger, Susanne & Wessel, Lena (2026). Mathe-sicher-können-Diagnose- und Förderbausteine B2: Gleichwertige Brüche verstehen und berechnen. In Prediger, S., Selter, C., Hußmann, S. & Nührenbörger, M. (Hrsg.). Mathe sicher können: Diagnose- und Förderkonzept zur Sicherung mathematischer Basiskompetenzen. Brüche, Prozente, Dezimalzahlen (2. Auflage). Cornelsen. Open Educational Resources unter https://mathe-sicher-koennen.dzlm.de/bpd/#B2
-
-Lizenz des Ausgangsmaterials: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de)
+Stand: 01.12.2026
